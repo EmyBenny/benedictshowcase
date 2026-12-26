@@ -5,7 +5,8 @@ export type ProjectCategory =
   | 'Hospitality'
   | 'Logistics'
   | 'E-Commerce'
-  | 'Social & Dating';
+  | 'Social & Dating'
+  | 'Tools & Games';
 
 export type PreviewArchetype =
   | 'hotel'
@@ -13,7 +14,10 @@ export type PreviewArchetype =
   | 'fintech'
   | 'logistics'
   | 'commerce'
-  | 'social';
+  | 'social'
+  | 'portfolio'
+  | 'game'
+  | 'health';
 
 export interface ProjectScreenshot {
   src: string;
@@ -30,6 +34,7 @@ export interface ProjectItem {
   highlights: string[];
   stack: string[];
   liveUrl: string;
+  linkType?: 'live' | 'github';
   deployedDate: string;
   scope: string;
   screenshots: ProjectScreenshot[];
@@ -62,6 +67,7 @@ export const CONTACT = {
   whatsappUrl: 'https://wa.me/2348066657244',
   email: 'uzorbenny51@gmail.com',
   portfolioUrl: 'https://benedict.click',
+  githubUrl: 'https://github.com/emybenny',
 };
 
 export const EXTRACTED_PALETTE: PaletteToken[] = [
@@ -81,6 +87,7 @@ export const CATEGORIES: ProjectCategory[] = [
   'Logistics',
   'E-Commerce',
   'Social & Dating',
+  'Tools & Games',
 ];
 
 export const EXPERTISE: ExpertiseItem[] = [
@@ -111,9 +118,232 @@ export const EXPERTISE: ExpertiseItem[] = [
 ];
 
 export const PROJECTS: ProjectItem[] = [
+  // --- New verified December 2026 live Vercel deployments ---
+  {
+    id: 'watersortedpuzzle',
+    index: '01',
+    title: 'Water Sort Puzzle',
+    subtitle: 'Progressive Logic Puzzle Game',
+    category: 'Tools & Games',
+    description:
+      'Sleek Water Sort Puzzle game built in a single self-contained HTML experience with unlimited progressive levels, sorted tube covers, daily challenges, adaptive difficulty, and smooth pouring animations.',
+    highlights: [
+      'Unlimited progressive levels with adaptive difficulty scaling',
+      'Daily challenge mode and sorted tube seal feedback',
+      'Smooth pouring animations in a lightweight single-file build',
+    ],
+    stack: ['HTML5', 'CSS3', 'JavaScript', 'Vercel'],
+    liveUrl: 'https://watersortedpuzzle.vercel.app/',
+    deployedDate: 'Dec 2026',
+    scope: 'Interactive Game',
+    screenshots: [
+      { src: '/src/assets/screenshots/watersortedpuzzle_1.webp', label: 'Homepage Hero' },
+    ],
+    archetype: 'game',
+  },
+  {
+    id: 'blairtech',
+    index: '02',
+    title: 'Blair Tech',
+    subtitle: 'Developer & Social Strategist Portfolio',
+    category: 'AI & SaaS',
+    description:
+      'Portfolio showcasing web and mobile app engineering, interactive case studies, dynamic resume timeline, social media analytics dashboard, and an editorial journal.',
+    highlights: [
+      'Interactive case studies with engineering architecture notes',
+      'Dynamic resume timeline and social analytics dashboard',
+      'Editorial journal layout tuned for fast mobile browsing',
+    ],
+    stack: ['React', 'TypeScript', 'Tailwind CSS', 'Vercel'],
+    liveUrl: 'https://blairtech.vercel.app/',
+    deployedDate: 'Dec 2026',
+    scope: 'Portfolio & Analytics',
+    screenshots: [
+      { src: '/src/assets/screenshots/blairtech_1.webp', label: 'Homepage Hero' },
+    ],
+    archetype: 'portfolio',
+  },
+  {
+    id: 'miracletechhub',
+    index: '03',
+    title: 'Miracle Tech Hub',
+    subtitle: 'Design Portfolio & Vercel Deployments',
+    category: 'AI & SaaS',
+    description:
+      'Design portfolio for Miracle Tech Hub featuring live homepage previews of 25 Vercel deployments, interactive case studies, a dynamic skills matrix, and project inquiries.',
+    highlights: [
+      'Curated showcase spanning 25 live Vercel deployments',
+      'Interactive case studies and dynamic technical skills matrix',
+      'Integrated client project inquiry workflow',
+    ],
+    stack: ['React', 'TypeScript', 'Tailwind CSS', 'Vercel'],
+    liveUrl: 'https://miracletechhub.vercel.app/',
+    deployedDate: 'Dec 2026',
+    scope: 'Studio Showcase',
+    screenshots: [
+      { src: '/src/assets/screenshots/miracletechhub_1.webp', label: 'Homepage Hero' },
+    ],
+    archetype: 'portfolio',
+  },
+  {
+    id: 'primesystemgpcourier',
+    index: '04',
+    title: 'Prime System GP Courier',
+    subtitle: 'International Air Express & Customs',
+    category: 'Logistics',
+    description:
+      'Door-to-door international express parcel delivery portal featuring dedicated air cargo corridors, real-time parcel tracking, and bonded customs clearance across 195+ countries.',
+    highlights: [
+      'Dedicated international air cargo corridor tracking',
+      'Bonded customs clearance workflows across 195+ countries',
+      'Real-time shipment lookup built for mobile dispatch',
+    ],
+    stack: ['React', 'TypeScript', 'Tailwind CSS', 'Vercel'],
+    liveUrl: 'https://primesystemgpcourier.vercel.app/',
+    deployedDate: 'Dec 2026',
+    scope: '195+ Countries',
+    screenshots: [
+      { src: '/src/assets/screenshots/primesystemgpcourier_1.webp', label: 'Homepage Hero' },
+    ],
+    archetype: 'logistics',
+  },
+  {
+    id: 'globalcourierltd',
+    index: '05',
+    title: 'Global Courier Ltd',
+    subtitle: 'Worldwide Courier & Air Express Portal',
+    category: 'Logistics',
+    description:
+      'Global Courier Ltd logistics portal covering door-to-door international express parcel delivery, dedicated air cargo corridors, live parcel tracking, and customs clearance across 195+ countries.',
+    highlights: [
+      'Live consignment tracking with clear corridor milestones',
+      'Door-to-door express quote and routing workflows',
+      'Global coverage across 195+ destinations',
+    ],
+    stack: ['React', 'TypeScript', 'Tailwind CSS', 'Vercel'],
+    liveUrl: 'https://globalcourierltd.vercel.app/',
+    deployedDate: 'Dec 2026',
+    scope: 'Worldwide Express',
+    screenshots: [
+      { src: '/src/assets/screenshots/globalcourierltd_1.webp', label: 'Homepage Hero' },
+    ],
+    archetype: 'logistics',
+  },
+  {
+    id: 'rebukacompletekitchen',
+    index: '06',
+    title: 'R. Ebuka Complete Kitchen',
+    subtitle: 'Appliances, Cylinders & Burners Store',
+    category: 'E-Commerce',
+    description:
+      'Retail storefront for genuine kitchen appliances, LPG gas cylinders of all sizes, domestic and commercial burners, cookware, daily deals, and real-time order tracking.',
+    highlights: [
+      'Organized catalogue covering cylinders, burners, and cookware',
+      'Daily deals merchandising with live cart and checkout',
+      'Integrated real-time customer order tracking',
+    ],
+    stack: ['React', 'TypeScript', 'Tailwind CSS', 'Vercel'],
+    liveUrl: 'https://rebukacompletekitchen.vercel.app/',
+    deployedDate: 'Dec 2026',
+    scope: 'Kitchen & LPG Retail',
+    screenshots: [
+      { src: '/src/assets/screenshots/rebukacompletekitchen_1.webp', label: 'Homepage Hero' },
+    ],
+    archetype: 'commerce',
+  },
+  {
+    id: 'gaspump',
+    index: '07',
+    title: 'CalorGrid LPG',
+    subtitle: 'LPG Plant Operations & Cashier POS',
+    category: 'Fintech',
+    description:
+      'Cooking Gas (LPG) Plant Management System featuring Cashier POS billing, an attendant tablet queue, bulk tank inventory monitoring, and daily sales analytics.',
+    highlights: [
+      'Fast Cashier POS workflow with automated receipt totals',
+      'Attendant tablet dispatch queue for refill bays',
+      'Bulk tank level inventory and plant sales analytics',
+    ],
+    stack: ['React', 'TypeScript', 'POS Suite', 'Vercel'],
+    liveUrl: 'https://gaspump.vercel.app/',
+    deployedDate: 'Dec 2026',
+    scope: 'LPG Operations Suite',
+    screenshots: [
+      { src: '/src/assets/screenshots/gaspump_1.webp', label: 'Homepage Hero' },
+    ],
+    archetype: 'fintech',
+  },
+  {
+    id: 'ledgerchart',
+    index: '08',
+    title: 'LedgerCart',
+    subtitle: 'Smart Supermarket Billing & Inventory',
+    category: 'Fintech',
+    description:
+      'Smart supermarket and retail billing software with real-time multi-branch inventory management, digital receipts, offline sync, MFA security, and CSV/PDF accounting reports.',
+    highlights: [
+      'Multi-branch real-time stock tracking with offline sync',
+      'MFA-protected access and digital customer receipts',
+      'One-click CSV and PDF accounting report exports',
+    ],
+    stack: ['React', 'TypeScript', 'Offline Sync', 'Vercel'],
+    liveUrl: 'https://ledgerchart.vercel.app/',
+    deployedDate: 'Dec 2026',
+    scope: 'Supermarket POS & ERP',
+    screenshots: [
+      { src: '/src/assets/screenshots/ledgerchart_1.webp', label: 'Homepage Hero' },
+    ],
+    archetype: 'fintech',
+  },
+  {
+    id: 'inventory',
+    index: '09',
+    title: 'Techne Ledger',
+    subtitle: 'Multi-Store Phone & Computer Inventory',
+    category: 'Fintech',
+    description:
+      'Multi-location phone and computer shop inventory system with POS inflow/outflow tracking, automated low-stock alerts, daily revenue reports, staff RBAC, cloud backups, and CSV exports.',
+    highlights: [
+      'Cross-branch inflow/outflow stock tracking and alerts',
+      'Role-based staff access control and daily revenue summaries',
+      'Cloud backups and instant CSV accounting exports',
+    ],
+    stack: ['React', 'TypeScript', 'Tailwind CSS', 'Vercel'],
+    liveUrl: 'https://inventory-tau-khaki.vercel.app/',
+    deployedDate: 'Dec 2026',
+    scope: 'Retail Inventory Suite',
+    screenshots: [
+      { src: '/src/assets/screenshots/inventory_1.webp', label: 'Homepage Hero' },
+    ],
+    archetype: 'fintech',
+  },
+  {
+    id: 'coachwendy',
+    index: '10',
+    title: 'Coach Wendy',
+    subtitle: 'Weight Loss, Meal Plans & Daily Fitness',
+    category: 'Tools & Games',
+    description:
+      'Minimalist health coaching app for meal plan menus, weight loss and keep-fit training, daily progress tracking, wearable sync, offline plans, private progress photo vault, and community challenges.',
+    highlights: [
+      'Structured meal plan menus and daily fitness routines',
+      'Progress tracking, offline plans, and wearable sync UI',
+      'Private progress photo vault and accountability challenges',
+    ],
+    stack: ['React', 'TypeScript', 'Mobile PWA', 'Vercel'],
+    liveUrl: 'https://coachwendy.vercel.app/',
+    deployedDate: 'Dec 2026',
+    scope: 'Health & Coaching App',
+    screenshots: [
+      { src: '/src/assets/screenshots/coachwendy_1.webp', label: 'Homepage Hero' },
+    ],
+    archetype: 'health',
+  },
+
+  // --- Verified deployed projects with real bundled homepage screenshots ---
   {
     id: 'winnershotel-suites',
-    index: '01',
+    index: '11',
     title: 'Winners Hotel & Suites',
     subtitle: 'Hospitality Booking & Operations Suite',
     category: 'Hospitality',
@@ -137,7 +367,7 @@ export const PROJECTS: ProjectItem[] = [
   },
   {
     id: 'same',
-    index: '02',
+    index: '12',
     title: 'Same — Coaching Platform',
     subtitle: 'Employee Growth & Professional Coaching',
     category: 'AI & SaaS',
@@ -161,7 +391,7 @@ export const PROJECTS: ProjectItem[] = [
   },
   {
     id: 'apextrade',
-    index: '03',
+    index: '13',
     title: 'ApexTrade Brokerages',
     subtitle: 'Multi-Asset Terminal & AI Co-Pilot',
     category: 'Fintech',
@@ -185,7 +415,7 @@ export const PROJECTS: ProjectItem[] = [
   },
   {
     id: 'metroparcels',
-    index: '04',
+    index: '14',
     title: 'Metro Parcel Service',
     subtitle: 'Real-Time GPS Parcel Tracking & PWA',
     category: 'Logistics',
@@ -209,7 +439,7 @@ export const PROJECTS: ProjectItem[] = [
   },
   {
     id: 'vinco-more',
-    index: '05',
+    index: '15',
     title: 'Vinco & More',
     subtitle: 'Home Linen & Apparel Storefront',
     category: 'E-Commerce',
@@ -233,7 +463,7 @@ export const PROJECTS: ProjectItem[] = [
   },
   {
     id: 'jokerhotel',
-    index: '06',
+    index: '16',
     title: 'Joker Hotel & Suites',
     subtitle: 'Luxury Suite Reservations & Guest Portal',
     category: 'Hospitality',
@@ -256,7 +486,7 @@ export const PROJECTS: ProjectItem[] = [
   },
   {
     id: 'youglob',
-    index: '07',
+    index: '17',
     title: 'YouGlob Technology',
     subtitle: 'Hardware & Workstation E-Commerce',
     category: 'E-Commerce',
@@ -279,7 +509,7 @@ export const PROJECTS: ProjectItem[] = [
   },
   {
     id: 'golden-courier',
-    index: '08',
+    index: '18',
     title: 'Golden Courier',
     subtitle: 'GPS Parcel & Geofence Alert Platform',
     category: 'Logistics',
@@ -302,7 +532,7 @@ export const PROJECTS: ProjectItem[] = [
   },
   {
     id: 'edex-express',
-    index: '09',
+    index: '19',
     title: 'EDEX Express',
     subtitle: 'Consignment Tracking & Dispatch Hub',
     category: 'Logistics',
@@ -325,7 +555,7 @@ export const PROJECTS: ProjectItem[] = [
   },
   {
     id: 'global-courier',
-    index: '10',
+    index: '20',
     title: 'Global Courier',
     subtitle: 'International Air Express & Customs',
     category: 'Logistics',
@@ -348,7 +578,7 @@ export const PROJECTS: ProjectItem[] = [
   },
   {
     id: 'prime-system-group',
-    index: '11',
+    index: '21',
     title: 'Prime System Group',
     subtitle: 'Architectural Systems & Industrial Commerce',
     category: 'E-Commerce',
@@ -371,7 +601,7 @@ export const PROJECTS: ProjectItem[] = [
   },
   {
     id: 'amora',
-    index: '12',
+    index: '22',
     title: 'Amora',
     subtitle: 'Cross-Platform Dating & Matchmaking',
     category: 'Social & Dating',
@@ -394,7 +624,7 @@ export const PROJECTS: ProjectItem[] = [
   },
   {
     id: 'ten9ja',
-    index: '13',
+    index: '23',
     title: 'Ten9ja',
     subtitle: 'Naija Mobile-First Dating Platform',
     category: 'Social & Dating',
@@ -417,7 +647,7 @@ export const PROJECTS: ProjectItem[] = [
   },
   {
     id: 'tender-9jadating',
-    index: '14',
+    index: '24',
     title: 'Tender — 9jaDating',
     subtitle: 'Verified Matchmaking & Community App',
     category: 'Social & Dating',
@@ -440,7 +670,7 @@ export const PROJECTS: ProjectItem[] = [
   },
   {
     id: 'invoicy',
-    index: '15',
+    index: '25',
     title: 'Invoicy',
     subtitle: 'SME Business Receipt & Order Manager',
     category: 'Fintech',
@@ -463,7 +693,7 @@ export const PROJECTS: ProjectItem[] = [
   },
   {
     id: 'unity-core-bank',
-    index: '16',
+    index: '26',
     title: 'Unity Core Bank',
     subtitle: 'Digital Banking & Admin Platform',
     category: 'Fintech',
@@ -486,7 +716,7 @@ export const PROJECTS: ProjectItem[] = [
   },
   {
     id: 'africall',
-    index: '17',
+    index: '27',
     title: 'AfriCall',
     subtitle: 'AI-Powered Low-Bandwidth Collaboration',
     category: 'AI & SaaS',
@@ -509,7 +739,7 @@ export const PROJECTS: ProjectItem[] = [
   },
   {
     id: 'danvilla-hotel',
-    index: '18',
+    index: '28',
     title: 'DanVilla Hotel',
     subtitle: 'Full-Stack Hotel Reservation Platform',
     category: 'Hospitality',
@@ -532,7 +762,7 @@ export const PROJECTS: ProjectItem[] = [
   },
   {
     id: 'international-matchmaking',
-    index: '19',
+    index: '29',
     title: 'International Matchmaking',
     subtitle: 'Cross-Border Relationships Editorial Hub',
     category: 'Social & Dating',
@@ -555,7 +785,7 @@ export const PROJECTS: ProjectItem[] = [
   },
   {
     id: 'rias-scale-ai',
-    index: '20',
+    index: '30',
     title: "Ria's Scale AI",
     subtitle: 'AI Business Growth Operating System',
     category: 'AI & SaaS',
@@ -573,6 +803,77 @@ export const PROJECTS: ProjectItem[] = [
     screenshots: [
       { src: '/src/assets/screenshots/rias-scale-ai_1.webp', label: 'Homepage Hero' },
       { src: '/src/assets/screenshots/rias-scale-ai_2.webp', label: 'Page Overview' },
+    ],
+    archetype: 'ai',
+  },
+
+  // --- Verified public GitHub repositories awaiting public Vercel domain ---
+  {
+    id: 'youglobacademytech',
+    index: '31',
+    title: 'YouGlob Tech Academy',
+    subtitle: 'International Tech Academy & Admissions',
+    category: 'Tools & Games',
+    description:
+      'International tech academy platform for YouGlob Technology covering structured technical courses, online admissions applications, tuition guidance, and live tutoring.',
+    highlights: [
+      'International course directory and cohort schedules',
+      'Streamlined online admissions and tuition overview',
+      'Live tutoring workflows designed for remote learners',
+    ],
+    stack: ['React', 'TypeScript', 'Tailwind CSS', 'GitHub'],
+    liveUrl: 'https://github.com/emybenny/youglobacademytech',
+    linkType: 'github',
+    deployedDate: 'Dec 2026',
+    scope: 'Source on GitHub',
+    screenshots: [
+      { src: '/src/assets/screenshots/youglobacademytech_1.webp', label: 'Repository Overview' },
+    ],
+    archetype: 'portfolio',
+  },
+  {
+    id: 'blackchair-swapking',
+    index: '32',
+    title: 'BlackChair (SwapKing)',
+    subtitle: 'Multi-Chain Vault & Exchange Hub',
+    category: 'Fintech',
+    description:
+      'Multi-chain non-custodial crypto vault and high-speed exchange execution hub designed for Bybit, Binance, and MEXC trading workflows alongside staking dashboards.',
+    highlights: [
+      'Non-custodial multi-chain vault interface architecture',
+      'Unified execution hub for Bybit, Binance, and MEXC',
+      'Staking dashboard and portfolio allocation overview',
+    ],
+    stack: ['React', 'TypeScript', 'Web3 UI', 'GitHub'],
+    liveUrl: 'https://github.com/emybenny/swapking',
+    linkType: 'github',
+    deployedDate: 'Dec 2026',
+    scope: 'Source on GitHub',
+    screenshots: [
+      { src: '/src/assets/screenshots/blackchair-swapking_1.webp', label: 'Repository Overview' },
+    ],
+    archetype: 'fintech',
+  },
+  {
+    id: 'forexcontent-ai',
+    index: '33',
+    title: 'ForexContent AI',
+    subtitle: 'AI Forex Content SaaS Platform',
+    category: 'AI & SaaS',
+    description:
+      'AI-powered Forex content generation SaaS built with Next.js, Supabase, OpenAI GPT-4, and Stripe—producing social media posts, educational threads, and Telegram signal messages.',
+    highlights: [
+      'Generates 30 social posts, 10 threads, and 10 Telegram updates',
+      'Supabase Auth with email/password session management',
+      'Stripe integration for credit-package subscriptions',
+    ],
+    stack: ['Next.js', 'Supabase', 'OpenAI', 'Stripe'],
+    liveUrl: 'https://github.com/emybenny/ForexContent-AI',
+    linkType: 'github',
+    deployedDate: 'May 2026',
+    scope: 'Source on GitHub',
+    screenshots: [
+      { src: '/src/assets/screenshots/forexcontent-ai_1.webp', label: 'Repository Overview' },
     ],
     archetype: 'ai',
   },

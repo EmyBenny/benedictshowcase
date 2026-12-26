@@ -1,0 +1,47 @@
+# Benedict Uzor — AI Product Engineer & Full-Stack Web Developer
+
+> Official website: https://benedict.click
+> GitHub: https://github.com/emybenny
+> Portfolio showcase: https://benedict-f3xx.vercel.app
+> Location: Lagos, Nigeria (Available remotely worldwide)
+> Email: uzorbenny51@gmail.com
+> WhatsApp: https://wa.me/2348066657244 (+234 806 665 7244)
+
+Benedict Uzor designs, engineers, and deploys modern websites, AI-powered applications, and full-stack digital products end-to-end across AI & SaaS, Fintech, Hospitality, Logistics, E-Commerce, Social platforms, and Tools & Games.
+
+## Live Deployed Applications (30 Verified URLs)
+1. **Water Sort Puzzle** (Tools & Games) — https://watersortedpuzzle.vercel.app/
+2. **Blair Tech** (Portfolio & Analytics) — https://blairtech.vercel.app/
+3. **Miracle Tech Hub** (Design Portfolio) — https://miracletechhub.vercel.app/
+4. **Prime System GP Courier** (Logistics) — https://primesystemgpcourier.vercel.app/
+5. **Global Courier Ltd** (Logistics) — https://globalcourierltd.vercel.app/
+6. **R. Ebuka Complete Kitchen** (E-Commerce) — https://rebukacompletekitchen.vercel.app/
+7. **CalorGrid LPG** (Fintech / POS) — https://gaspump.vercel.app/
+8. **LedgerCart** (Fintech / Retail Billing) — https://ledgerchart.vercel.app/
+9. **Techne Ledger** (Fintech / Inventory) — https://inventory-tau-khaki.vercel.app/
+10. **Coach Wendy** (Health & Fitness) — https://coachwendy.vercel.app/
+11. **Winners Hotel & Suites** (Hospitality) — https://winnershotel-suites.vercel.app/
+12. **Same — Coaching Platform** (AI & SaaS) — https://same-wine.vercel.app/
+13. **ApexTrade Brokerages** (Fintech) — https://apex-trade-gold.vercel.app/
+14. **Metro Parcel Service** (Logistics PWA) — https://metroparcels.vercel.app/
+15. **Vinco & More** (E-Commerce) — https://vinco-tawny.vercel.app/
+16. **Joker Hotel & Suites** (Hospitality) — https://jokerhotel.vercel.app/
+17. **YouGlob Technology** (E-Commerce) — https://youglob.vercel.app/
+18. **Golden Courier** (Logistics) — https://golden-seven-sandy.vercel.app/
+19. **EDEX Express** (Logistics) — https://express-courier-puce.vercel.app/
+20. **Global Courier** (Logistics) — https://courier-khaki-zeta.vercel.app/
+21. **Prime System Group** (E-Commerce / Architecture) — https://primesystem-lilac.vercel.app/
+22. **Amora** (Social & Dating) — https://amora-delta-sepia.vercel.app/
+23. **Ten9ja** (Social & Dating) — https://ten9ja.vercel.app/
+24. **Tender — 9jaDating** (Social & Dating) — https://9jadating.vercel.app/
+25. **Invoicy** (Fintech) — https://invoicy-olive.vercel.app/
+26. **Unity Core Bank** (Fintech) — https://unity-core-bank.vercel.app/
+27. **AfriCall** (AI & SaaS) — https://afri-cal-amber.vercel.app/
+28. **DanVilla Hotel** (Hospitality) — https://dan-villa-hotel.vercel.app/
+29. **International Matchmaking** (Social & Dating) — https://matchmaking-tawny.vercel.app/
+30. **Ria's Scale AI** (AI & SaaS) — https://ria-s-scale-ai.vercel.app/
+
+## Additional GitHub Repositories
+31. **YouGlob Tech Academy** — https://github.com/emybenny/youglobacademytech
+32. **BlackChair (SwapKing)** — https://github.com/emybenny/swapking
+33. **ForexContent AI** — https://github.com/emybenny/ForexContent-AI

@@ -2,6 +2,7 @@ import { useEffect, useState } from 'react';
 import { ArrowLeft, ArrowRight, ArrowUpRight, Check, Copy, X } from 'lucide-react';
 import type { ProjectItem } from '../data/projects';
 import ProjectArtwork, { prefetchImage } from './ProjectArtwork';
+import ShareBar from './ShareBar';
 
 interface ProjectSheetProps {
   project: ProjectItem | null;
@@ -177,6 +178,15 @@ export default function ProjectSheet({
                 {project.stack.join(' · ')}
               </p>
             </div>
+
+            <div className="border-t border-[#6e3a45]/70 pt-5">
+              <ShareBar
+                heading="Share this project:"
+                title={`${project.title} — Benedict Uzor`}
+                text={`Check out ${project.title} (${project.subtitle}), built by Benedict Uzor. Explore more live projects at benedict.click`}
+                url={`https://benedict.click/#project=${project.id}`}
+              />
+            </div>
           </div>
         </div>
 
@@ -231,7 +241,7 @@ export default function ProjectSheet({
                 rel="noopener noreferrer"
                 className="flex min-h-[44px] flex-1 items-center justify-center gap-1.5 rounded-full bg-[#f3d36b] px-5 text-xs font-bold text-[#350812] transition-colors duration-150 hover:bg-[#f7de89] sm:flex-none whitespace-nowrap shrink-0 focus-visible:outline-2 focus-visible:outline-offset-2 focus-visible:outline-[#fff8ed]"
               >
-                Visit Live Site
+                {project.linkType === 'github' ? 'View on GitHub' : 'Visit Live Site'}
                 <ArrowUpRight className="h-3.5 w-3.5" aria-hidden="true" />
               </a>
             </div>

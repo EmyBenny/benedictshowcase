@@ -1,0 +1,18 @@
+{
+  "name": "Benedict Uzor — Project Showcase",
+  "short_name": "Benedict Uzor",
+  "description": "Explore 30 live AI products, web apps, fintech, hospitality, logistics, and game projects built by Benedict Uzor (benedict.click).",
+  "start_url": "/",
+  "scope": "/",
+  "display": "standalone",
+  "background_color": "#300711",
+  "theme_color": "#57101f",
+  "icons": [
+    {
+      "src": "/favicon.svg",
+      "sizes": "any",
+      "type": "image/svg+xml",
+      "purpose": "any maskable"
+    }
+  ]
+}

@@ -14,6 +14,7 @@ import MobileBottomNav, { type NavSectionId } from './components/MobileBottomNav
 import PaletteStrip from './components/PaletteStrip';
 import ProjectArtwork, { prefetchImage } from './components/ProjectArtwork';
 import ProjectSheet from './components/ProjectSheet';
+import ShareBar from './components/ShareBar';
 import {
   CATEGORIES,
   CONTACT,
@@ -68,6 +69,7 @@ export default function App() {
       Logistics: 0,
       'E-Commerce': 0,
       'Social & Dating': 0,
+      'Tools & Games': 0,
     };
     for (const p of PROJECTS) {
       counts[p.category] += 1;
@@ -113,6 +115,42 @@ export default function App() {
       if (rafId) window.cancelAnimationFrame(rafId);
     };
   }, []);
+
+  // Support deep links like https://benedict.click/#project=winnershotel-suites
+  useEffect(() => {
+    const syncFromHash = () => {
+      const match = window.location.hash.match(/^#project=([a-z0-9-]+)$/i);
+      if (!match) return;
+      const found = PROJECTS.find((p) => p.id === match[1]);
+      if (found) setActiveProject(found);
+    };
+    syncFromHash();
+    window.addEventListener('hashchange', syncFromHash);
+    return () => window.removeEventListener('hashchange', syncFromHash);
+  }, []);
+
+  // Dynamically update page title, meta description & URL hash for each viewed project
+  useEffect(() => {
+    const defaultTitle = 'Benedict Uzor — AI Product Engineer & Project Showcase';
+    const defaultDesc =
+      'Explore 30 live AI products, web apps, fintech, hospitality, and logistics projects designed and built by Benedict Uzor. Visit benedict.click to collaborate.';
+    const descEl = document.querySelector('meta[name="description"]');
+
+    if (activeProject) {
+      document.title = `${activeProject.title} — Benedict Uzor | benedict.click`;
+      descEl?.setAttribute('content', activeProject.description.slice(0, 158));
+      const targetHash = `#project=${activeProject.id}`;
+      if (window.location.hash !== targetHash) {
+        window.history.replaceState(null, '', targetHash);
+      }
+    } else {
+      document.title = defaultTitle;
+      descEl?.setAttribute('content', defaultDesc);
+      if (window.location.hash.startsWith('#project=')) {
+        window.history.replaceState(null, '', window.location.pathname + window.location.search);
+      }
+    }
+  }, [activeProject]);
 
   const navigateToSection = (id: NavSectionId) => {
     setActiveSection(id);
@@ -485,7 +523,8 @@ export default function App() {
                   No projects match your filter
                 </p>
                 <p className="mt-2 text-sm text-[#e4d3cd]">
-                  Try another keyword or clear your category selection to browse all 20 builds.
+                  Try another keyword or clear your category selection to browse all {PROJECTS.length}{' '}
+                  projects.
                 </p>
                 <button
                   type="button"
@@ -559,10 +598,10 @@ export default function App() {
                         href={project.liveUrl}
                         target="_blank"
                         rel="noopener noreferrer"
-                        aria-label={`Open live site for ${project.title}`}
+                        aria-label={`Open ${project.linkType === 'github' ? 'GitHub repository' : 'live site'} for ${project.title}`}
                         className="inline-flex min-h-[36px] items-center gap-1 text-xs font-semibold text-[#f3d36b] transition-[color,transform] duration-150 hover:text-[#f7de89] active:scale-[0.97] whitespace-nowrap shrink-0 focus-visible:outline-2 focus-visible:outline-offset-2 focus-visible:outline-[#f3d36b]"
                       >
-                        Live Site
+                        {project.linkType === 'github' ? 'GitHub' : 'Live Site'}
                         <ArrowUpRight className="h-3.5 w-3.5" aria-hidden="true" />
                       </a>
                     </div>
@@ -606,10 +645,12 @@ export default function App() {
                       href={project.liveUrl}
                       target="_blank"
                       rel="noopener noreferrer"
-                      aria-label={`Open live site for ${project.title}`}
+                      aria-label={`Open ${project.linkType === 'github' ? 'GitHub repository' : 'live site'} for ${project.title}`}
                       className="inline-flex min-h-[40px] shrink-0 items-center gap-1 rounded-full border border-[#81505a]/70 px-3.5 text-xs font-semibold text-[#f3d36b] transition-[background-color,border-color,color,transform] duration-150 hover:border-[#f3d36b] hover:bg-[#f3d36b] hover:text-[#350812] active:scale-[0.97] whitespace-nowrap"
                     >
-                      <span className="hidden sm:inline">Live</span>
+                      <span className="hidden sm:inline">
+                        {project.linkType === 'github' ? 'Repo' : 'Live'}
+                      </span>
                       <ArrowUpRight className="h-3.5 w-3.5" aria-hidden="true" />
                     </a>
                   </div>
@@ -703,6 +744,15 @@ export default function App() {
                 </button>
               </div>
             </div>
+
+            <div className="mt-8 border-t border-[#81505a]/50 pt-6">
+              <ShareBar
+                heading="Share benedict.click:"
+                title="Benedict Uzor — AI Product Engineer & Project Showcase"
+                text={`Explore ${PROJECTS.length} web apps, AI products, fintech, hospitality, and logistics projects built by Benedict Uzor.`}
+                url={CONTACT.portfolioUrl}
+              />
+            </div>
           </div>
         </section>
       </main>
@@ -710,9 +760,18 @@ export default function App() {
       {/* Signature footer matching benedict.click */}
       <footer className="border-t-[3px] border-[#f3d36b] bg-[#300711]">
         <div className="mx-auto flex max-w-6xl flex-col gap-2 px-5 py-5 text-xs text-[#d7c5bf] sm:flex-row sm:items-center sm:justify-between sm:px-8 lg:px-10">
-          <span>
-            {CONTACT.name} · {CONTACT.role}
-          </span>
+          <div className="flex flex-wrap items-center gap-x-2 gap-y-1">
+            <span>{CONTACT.name} · {CONTACT.role}</span>
+            <span aria-hidden="true" className="text-[#81505a]">·</span>
+            <a
+              href={CONTACT.portfolioUrl}
+              target="_blank"
+              rel="noopener noreferrer"
+              className="font-mono text-[#f3d36b] underline decoration-[#f3d36b]/40 underline-offset-4 transition-colors hover:text-[#f7de89]"
+            >
+              benedict.click
+            </a>
+          </div>
           <span>&copy; {currentYear} All rights reserved.</span>
         </div>
       </footer>
