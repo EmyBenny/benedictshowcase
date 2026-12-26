@@ -1,4 +1,4 @@
-import { useEffect, useMemo, useState } from 'react';
+import { useEffect, useMemo, useRef, useState } from 'react';
 import {
   ArrowRight,
   ArrowUpRight,
@@ -12,7 +12,7 @@ import {
 } from 'lucide-react';
 import MobileBottomNav, { type NavSectionId } from './components/MobileBottomNav';
 import PaletteStrip from './components/PaletteStrip';
-import ProjectArtwork from './components/ProjectArtwork';
+import ProjectArtwork, { prefetchImage } from './components/ProjectArtwork';
 import ProjectSheet from './components/ProjectSheet';
 import {
   CATEGORIES,
@@ -31,7 +31,17 @@ export default function App() {
   const [activeProject, setActiveProject] = useState<ProjectItem | null>(null);
   const [activeSection, setActiveSection] = useState<NavSectionId>('home');
   const [heroImgFailed, setHeroImgFailed] = useState(false);
+  const [heroImgLoaded, setHeroImgLoaded] = useState(false);
   const [emailCopied, setEmailCopied] = useState(false);
+  const heroImgRef = useRef<HTMLImageElement | null>(null);
+  const progressBarRef = useRef<HTMLDivElement | null>(null);
+
+  useEffect(() => {
+    const el = heroImgRef.current;
+    if (el && el.complete && el.naturalWidth > 0) {
+      setHeroImgLoaded(true);
+    }
+  }, []);
 
   const filteredProjects = useMemo(() => {
     const query = searchQuery.trim().toLowerCase();
@@ -65,11 +75,21 @@ export default function App() {
     return counts;
   }, []);
 
-  // Keep mobile bottom nav synced with visible section
+  // Keep mobile bottom nav & gold scroll hairline synced via passive rAF
   useEffect(() => {
     const sectionIds: NavSectionId[] = ['home', 'projects', 'expertise', 'contact'];
-    const handleScroll = () => {
-      const scrollMarker = window.scrollY + 180;
+    let rafId = 0;
+
+    const update = () => {
+      rafId = 0;
+      const scrollTop = window.scrollY;
+      const docHeight = document.documentElement.scrollHeight - window.innerHeight;
+      if (progressBarRef.current) {
+        const progress = docHeight > 0 ? Math.min(1, Math.max(0, scrollTop / docHeight)) : 0;
+        progressBarRef.current.style.transform = `scaleX(${progress})`;
+      }
+
+      const scrollMarker = scrollTop + 180;
       let current: NavSectionId = 'home';
       for (const id of sectionIds) {
         const el = document.getElementById(id);
@@ -79,9 +99,19 @@ export default function App() {
       }
       setActiveSection(current);
     };
+
+    const handleScroll = () => {
+      if (!rafId) {
+        rafId = window.requestAnimationFrame(update);
+      }
+    };
+
     window.addEventListener('scroll', handleScroll, { passive: true });
-    handleScroll();
-    return () => window.removeEventListener('scroll', handleScroll);
+    update();
+    return () => {
+      window.removeEventListener('scroll', handleScroll);
+      if (rafId) window.cancelAnimationFrame(rafId);
+    };
   }, []);
 
   const navigateToSection = (id: NavSectionId) => {
@@ -175,13 +205,20 @@ export default function App() {
               href={CONTACT.whatsappUrl}
               target="_blank"
               rel="noopener noreferrer"
-              className="inline-flex min-h-[40px] items-center gap-1.5 rounded-full bg-[#f3d36b] px-4 text-xs font-bold text-[#350812] transition-colors duration-150 hover:bg-[#f7de89] sm:px-5 sm:text-[13px] whitespace-nowrap shrink-0 focus-visible:outline-2 focus-visible:outline-offset-2 focus-visible:outline-[#fff8ed]"
+              className="inline-flex min-h-[40px] items-center gap-1.5 rounded-full bg-[#f3d36b] px-4 text-xs font-bold text-[#350812] transition-[background-color,transform] duration-150 hover:bg-[#f7de89] active:scale-[0.97] sm:px-5 sm:text-[13px] whitespace-nowrap shrink-0 focus-visible:outline-2 focus-visible:outline-offset-2 focus-visible:outline-[#fff8ed]"
             >
               Let&apos;s Talk
               <ArrowUpRight className="h-3.5 w-3.5" aria-hidden="true" />
             </a>
           </div>
         </div>
+        {/* Zero-height GPU scroll progress hairline */}
+        <div
+          ref={progressBarRef}
+          aria-hidden="true"
+          className="pointer-events-none h-[2px] w-full origin-left bg-[#f3d36b]"
+          style={{ transform: 'scaleX(0)' }}
+        />
       </header>
 
       <main>
@@ -193,7 +230,7 @@ export default function App() {
           <div className="mx-auto max-w-6xl px-5 py-12 sm:px-8 sm:py-16 lg:px-10 lg:py-20">
             <div className="grid grid-cols-1 items-stretch gap-10 lg:grid-cols-12 lg:gap-12">
               {/* Left typography column */}
-              <div className="flex flex-col justify-center lg:col-span-7">
+              <div className="animate-hero-in flex flex-col justify-center lg:col-span-7">
                 <p className="text-xs font-semibold tracking-[0.22em] text-[#f3d36b]">
                   {CONTACT.tagline}
                 </p>
@@ -215,7 +252,7 @@ export default function App() {
                   <button
                     type="button"
                     onClick={() => navigateToSection('projects')}
-                    className="inline-flex min-h-[48px] items-center gap-2 rounded-full bg-[#f3d36b] px-6 text-sm font-bold text-[#350812] transition-colors duration-150 hover:bg-[#f7de89] whitespace-nowrap shrink-0 focus-visible:outline-2 focus-visible:outline-offset-2 focus-visible:outline-[#fff8ed]"
+                    className="inline-flex min-h-[48px] items-center gap-2 rounded-full bg-[#f3d36b] px-6 text-sm font-bold text-[#350812] transition-[background-color,transform] duration-150 hover:bg-[#f7de89] active:scale-[0.97] whitespace-nowrap shrink-0 focus-visible:outline-2 focus-visible:outline-offset-2 focus-visible:outline-[#fff8ed]"
                   >
                     Explore Projects
                     <ArrowRight className="h-4 w-4" aria-hidden="true" />
@@ -224,7 +261,7 @@ export default function App() {
                     href={CONTACT.whatsappUrl}
                     target="_blank"
                     rel="noopener noreferrer"
-                    className="inline-flex min-h-[48px] items-center gap-2 rounded-full border border-[#f3d36b] px-6 text-sm font-semibold text-[#fff8ed] transition-colors duration-150 hover:bg-[#f3d36b]/12 whitespace-nowrap shrink-0 focus-visible:outline-2 focus-visible:outline-offset-2 focus-visible:outline-[#f3d36b]"
+                    className="inline-flex min-h-[48px] items-center gap-2 rounded-full border border-[#f3d36b] px-6 text-sm font-semibold text-[#fff8ed] transition-[background-color,transform] duration-150 hover:bg-[#f3d36b]/12 active:scale-[0.97] whitespace-nowrap shrink-0 focus-visible:outline-2 focus-visible:outline-offset-2 focus-visible:outline-[#f3d36b]"
                   >
                     Work With Me
                     <ArrowUpRight className="h-4 w-4 text-[#f3d36b]" aria-hidden="true" />
@@ -233,15 +270,26 @@ export default function App() {
               </div>
 
               {/* Right visual showcase column */}
-              <div className="flex lg:col-span-5">
-                <div className="relative w-full overflow-hidden rounded-2xl border border-[#81505a]/80 bg-[#300711] shadow-2xl shadow-black/35">
+              <div className="animate-hero-media flex lg:col-span-5" style={{ animationDelay: '60ms' }}>
+                <div
+                  className={`relative w-full overflow-hidden rounded-2xl border border-[#81505a]/80 bg-[#300711] shadow-2xl shadow-black/35 ${
+                    !heroImgLoaded && !heroImgFailed ? 'shimmer-wine' : ''
+                  }`}
+                >
                   {!heroImgFailed ? (
                     <img
+                      ref={heroImgRef}
                       src={HERO_IMAGE}
                       alt="Minimalist product designer workspace in deep burgundy wine and warm antique gold lighting"
                       referrerPolicy="no-referrer"
+                      loading="eager"
+                      decoding="sync"
+                      fetchPriority="high"
+                      onLoad={() => setHeroImgLoaded(true)}
                       onError={() => setHeroImgFailed(true)}
-                      className="h-full min-h-[260px] w-full object-cover lg:min-h-[380px]"
+                      className={`h-full min-h-[260px] w-full object-cover transition-opacity duration-200 lg:min-h-[380px] ${
+                        heroImgLoaded ? 'opacity-100' : 'opacity-0'
+                      }`}
                     />
                   ) : (
                     <div className="flex h-full min-h-[260px] w-full flex-col justify-between bg-gradient-to-br from-[#350812] via-[#57101f] to-[#300711] p-7">
@@ -448,19 +496,30 @@ export default function App() {
                 </button>
               </div>
             ) : viewMode === 'grid' ? (
-              /* Project Card Grid */
-              <div className="mt-8 grid grid-cols-1 gap-5 sm:grid-cols-2 lg:grid-cols-3">
-                {filteredProjects.map((project) => (
+              /* Project Card Grid — GPU-animated with content-visibility & hover prefetch */
+              <div
+                key={`grid-${selectedCategory}-${searchQuery}`}
+                className="mt-8 grid grid-cols-1 gap-5 sm:grid-cols-2 lg:grid-cols-3"
+              >
+                {filteredProjects.map((project, idx) => (
                   <article
                     key={project.id}
-                    className="group flex flex-col overflow-hidden rounded-2xl border border-[#81505a]/80 bg-[#571522] transition-colors duration-200 hover:border-[#f3d36b]/85"
+                    onMouseEnter={() => project.screenshots.forEach((s) => prefetchImage(s.src))}
+                    onFocus={() => project.screenshots.forEach((s) => prefetchImage(s.src))}
+                    onTouchStart={() => project.screenshots.forEach((s) => prefetchImage(s.src))}
+                    style={{ animationDelay: `${Math.min(idx, 6) * 28}ms` }}
+                    className="cv-card animate-card-in group flex flex-col overflow-hidden rounded-2xl border border-[#81505a]/80 bg-[#571522] transition-[transform,border-color] duration-150 ease-out hover:-translate-y-1 hover:border-[#f3d36b]/85"
                   >
                     <button
                       type="button"
                       onClick={() => setActiveProject(project)}
                       className="flex flex-1 flex-col text-left focus-visible:outline-2 focus-visible:-outline-offset-2 focus-visible:outline-[#f3d36b]"
                     >
-                      <ProjectArtwork project={project} aspectClass="aspect-[16/10]" />
+                      <ProjectArtwork
+                        project={project}
+                        aspectClass="aspect-[16/10]"
+                        priority={idx < 3}
+                      />
 
                       <div className="flex flex-1 flex-col px-5 pt-5 pb-4">
                         {/* Clean unboxed metadata */}
@@ -488,7 +547,7 @@ export default function App() {
                       <button
                         type="button"
                         onClick={() => setActiveProject(project)}
-                        className="inline-flex min-h-[36px] items-center gap-1 text-xs font-semibold text-[#e4d3cd] transition-colors hover:text-[#f3d36b] whitespace-nowrap shrink-0"
+                        className="inline-flex min-h-[36px] items-center gap-1 text-xs font-semibold text-[#e4d3cd] transition-[color,transform] duration-150 hover:text-[#f3d36b] active:scale-[0.97] whitespace-nowrap shrink-0"
                       >
                         View Details
                         <ArrowRight
@@ -501,7 +560,7 @@ export default function App() {
                         target="_blank"
                         rel="noopener noreferrer"
                         aria-label={`Open live site for ${project.title}`}
-                        className="inline-flex min-h-[36px] items-center gap-1 text-xs font-semibold text-[#f3d36b] transition-colors hover:text-[#f7de89] whitespace-nowrap shrink-0 focus-visible:outline-2 focus-visible:outline-offset-2 focus-visible:outline-[#f3d36b]"
+                        className="inline-flex min-h-[36px] items-center gap-1 text-xs font-semibold text-[#f3d36b] transition-[color,transform] duration-150 hover:text-[#f7de89] active:scale-[0.97] whitespace-nowrap shrink-0 focus-visible:outline-2 focus-visible:outline-offset-2 focus-visible:outline-[#f3d36b]"
                       >
                         Live Site
                         <ArrowUpRight className="h-3.5 w-3.5" aria-hidden="true" />
@@ -512,11 +571,16 @@ export default function App() {
               </div>
             ) : (
               /* Editorial List View */
-              <div className="mt-8 divide-y divide-[#81505a]/60 rounded-2xl border border-[#81505a]/80 bg-[#571522]">
-                {filteredProjects.map((project) => (
+              <div
+                key={`list-${selectedCategory}-${searchQuery}`}
+                className="animate-card-in mt-8 divide-y divide-[#81505a]/60 rounded-2xl border border-[#81505a]/80 bg-[#571522]"
+              >
+                {filteredProjects.map((project, idx) => (
                   <div
                     key={project.id}
-                    className="group flex w-full items-center gap-3.5 px-4 py-3.5 transition-colors duration-150 hover:bg-[#631928] sm:gap-5 sm:px-6 sm:py-4"
+                    onMouseEnter={() => project.screenshots.forEach((s) => prefetchImage(s.src))}
+                    onTouchStart={() => project.screenshots.forEach((s) => prefetchImage(s.src))}
+                    className="cv-row group flex w-full items-center gap-3.5 px-4 py-3.5 transition-colors duration-150 hover:bg-[#631928] sm:gap-5 sm:px-6 sm:py-4"
                   >
                     <button
                       type="button"
@@ -527,7 +591,7 @@ export default function App() {
                         {project.index}
                       </span>
                       <div className="w-20 shrink-0 overflow-hidden rounded-lg border border-[#81505a]/60 sm:w-24">
-                        <ProjectArtwork project={project} aspectClass="aspect-[16/10]" />
+                        <ProjectArtwork project={project} aspectClass="aspect-[16/10]" priority={idx < 4} />
                       </div>
                       <div className="min-w-0 flex-1">
                         <h3 className="truncate font-display text-base font-semibold text-[#fff8ed] transition-colors group-hover:text-[#f3d36b] sm:text-lg">
@@ -543,7 +607,7 @@ export default function App() {
                       target="_blank"
                       rel="noopener noreferrer"
                       aria-label={`Open live site for ${project.title}`}
-                      className="inline-flex min-h-[40px] shrink-0 items-center gap-1 rounded-full border border-[#81505a]/70 px-3.5 text-xs font-semibold text-[#f3d36b] transition-colors hover:border-[#f3d36b] hover:bg-[#f3d36b] hover:text-[#350812] whitespace-nowrap"
+                      className="inline-flex min-h-[40px] shrink-0 items-center gap-1 rounded-full border border-[#81505a]/70 px-3.5 text-xs font-semibold text-[#f3d36b] transition-[background-color,border-color,color,transform] duration-150 hover:border-[#f3d36b] hover:bg-[#f3d36b] hover:text-[#350812] active:scale-[0.97] whitespace-nowrap"
                     >
                       <span className="hidden sm:inline">Live</span>
                       <ArrowUpRight className="h-3.5 w-3.5" aria-hidden="true" />

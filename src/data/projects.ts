@@ -52,7 +52,7 @@ export interface PaletteToken {
   textDark?: boolean;
 }
 
-export const HERO_IMAGE = '/src/assets/images/hero_editorial_desk_1798300450555.jpg';
+export const HERO_IMAGE = '/src/assets/images/hero_editorial_desk.webp';
 
 export const CONTACT = {
   name: 'Benedict Uzor',
@@ -129,10 +129,9 @@ export const PROJECTS: ProjectItem[] = [
     deployedDate: 'Nov 2026',
     scope: 'Agbor, Delta State',
     screenshots: [
-      { src: '/src/assets/screenshots/winnershotel-suites_1.jpg', label: 'Homepage Hero' },
-      { src: '/src/assets/screenshots/winnershotel-suites_2.jpg', label: 'Page Overview' },
+      { src: '/src/assets/screenshots/winnershotel-suites_1.webp', label: 'Homepage Hero' },
+      { src: '/src/assets/screenshots/winnershotel-suites_2.webp', label: 'Page Overview' },
     ],
-    featuredImage: '/src/assets/images/proj_winners_hotel_1798300451448.jpg',
     featured: true,
     archetype: 'hotel',
   },
@@ -154,10 +153,9 @@ export const PROJECTS: ProjectItem[] = [
     deployedDate: 'Nov 2026',
     scope: 'B2B SaaS Concept',
     screenshots: [
-      { src: '/src/assets/screenshots/same_1.jpg', label: 'Homepage Hero' },
-      { src: '/src/assets/screenshots/same_2.jpg', label: 'Page Overview' },
+      { src: '/src/assets/screenshots/same_1.webp', label: 'Homepage Hero' },
+      { src: '/src/assets/screenshots/same_2.webp', label: 'Page Overview' },
     ],
-    featuredImage: '/src/assets/images/proj_same_coaching_1798300450835.jpg',
     featured: true,
     archetype: 'ai',
   },
@@ -179,10 +177,9 @@ export const PROJECTS: ProjectItem[] = [
     deployedDate: 'Jun 2026',
     scope: 'Trading & AI Co-Pilot',
     screenshots: [
-      { src: '/src/assets/screenshots/apextrade_1.jpg', label: 'Homepage Hero' },
-      { src: '/src/assets/screenshots/apextrade_2.jpg', label: 'Page Overview' },
+      { src: '/src/assets/screenshots/apextrade_1.webp', label: 'Homepage Hero' },
+      { src: '/src/assets/screenshots/apextrade_2.webp', label: 'Page Overview' },
     ],
-    featuredImage: '/src/assets/images/proj_apextrade_fintech_1798300451927.jpg',
     featured: true,
     archetype: 'fintech',
   },
@@ -204,10 +201,9 @@ export const PROJECTS: ProjectItem[] = [
     deployedDate: 'Nov 2026',
     scope: 'Global Logistics PWA',
     screenshots: [
-      { src: '/src/assets/screenshots/metroparcels_1.jpg', label: 'Homepage Hero' },
-      { src: '/src/assets/screenshots/metroparcels_2.jpg', label: 'Page Overview' },
+      { src: '/src/assets/screenshots/metroparcels_1.webp', label: 'Homepage Hero' },
+      { src: '/src/assets/screenshots/metroparcels_2.webp', label: 'Page Overview' },
     ],
-    featuredImage: '/src/assets/images/proj_metro_logistics_1798300453692.jpg',
     featured: true,
     archetype: 'logistics',
   },
@@ -229,10 +225,9 @@ export const PROJECTS: ProjectItem[] = [
     deployedDate: 'Nov 2026',
     scope: 'Home & Lifestyle Retail',
     screenshots: [
-      { src: '/src/assets/screenshots/vinco_1.jpg', label: 'Homepage Hero' },
-      { src: '/src/assets/screenshots/vinco_2.jpg', label: 'Page Overview' },
+      { src: '/src/assets/screenshots/vinco_1.webp', label: 'Homepage Hero' },
+      { src: '/src/assets/screenshots/vinco_2.webp', label: 'Page Overview' },
     ],
-    featuredImage: '/src/assets/images/proj_vinco_ecommerce_1798300452860.jpg',
     featured: true,
     archetype: 'commerce',
   },
@@ -254,8 +249,8 @@ export const PROJECTS: ProjectItem[] = [
     deployedDate: 'Nov 2026',
     scope: 'Benin City, Edo',
     screenshots: [
-      { src: '/src/assets/screenshots/jokerhotel_1.jpg', label: 'Homepage Hero' },
-      { src: '/src/assets/screenshots/jokerhotel_2.jpg', label: 'Page Overview' },
+      { src: '/src/assets/screenshots/jokerhotel_1.webp', label: 'Homepage Hero' },
+      { src: '/src/assets/screenshots/jokerhotel_2.webp', label: 'Page Overview' },
     ],
     archetype: 'hotel',
   },
@@ -277,8 +272,8 @@ export const PROJECTS: ProjectItem[] = [
     deployedDate: 'Nov 2026',
     scope: 'Hardware Retail',
     screenshots: [
-      { src: '/src/assets/screenshots/youglob_1.jpg', label: 'Homepage Hero' },
-      { src: '/src/assets/screenshots/youglob_2.jpg', label: 'Page Overview' },
+      { src: '/src/assets/screenshots/youglob_1.webp', label: 'Homepage Hero' },
+      { src: '/src/assets/screenshots/youglob_2.webp', label: 'Page Overview' },
     ],
     archetype: 'commerce',
   },
@@ -300,8 +295,8 @@ export const PROJECTS: ProjectItem[] = [
     deployedDate: 'Nov 2026',
     scope: 'Express Courier',
     screenshots: [
-      { src: '/src/assets/screenshots/golden_1.jpg', label: 'Homepage Hero' },
-      { src: '/src/assets/screenshots/golden_2.jpg', label: 'Page Overview' },
+      { src: '/src/assets/screenshots/golden_1.webp', label: 'Homepage Hero' },
+      { src: '/src/assets/screenshots/golden_2.webp', label: 'Page Overview' },
     ],
     archetype: 'logistics',
   },
@@ -323,8 +318,8 @@ export const PROJECTS: ProjectItem[] = [
     deployedDate: 'Nov 2026',
     scope: 'Global Dispatch',
     screenshots: [
-      { src: '/src/assets/screenshots/express-courier_1.jpg', label: 'Homepage Hero' },
-      { src: '/src/assets/screenshots/express-courier_2.jpg', label: 'Page Overview' },
+      { src: '/src/assets/screenshots/express-courier_1.webp', label: 'Homepage Hero' },
+      { src: '/src/assets/screenshots/express-courier_2.webp', label: 'Page Overview' },
     ],
     archetype: 'logistics',
   },
@@ -346,8 +341,8 @@ export const PROJECTS: ProjectItem[] = [
     deployedDate: 'Nov 2026',
     scope: '195+ Countries',
     screenshots: [
-      { src: '/src/assets/screenshots/courier_1.jpg', label: 'Homepage Hero' },
-      { src: '/src/assets/screenshots/courier_2.jpg', label: 'Page Overview' },
+      { src: '/src/assets/screenshots/courier_1.webp', label: 'Homepage Hero' },
+      { src: '/src/assets/screenshots/courier_2.webp', label: 'Page Overview' },
     ],
     archetype: 'logistics',
   },
@@ -369,8 +364,8 @@ export const PROJECTS: ProjectItem[] = [
     deployedDate: 'Nov 2026',
     scope: 'Industrial & Architecture',
     screenshots: [
-      { src: '/src/assets/screenshots/primesystem_1.jpg', label: 'Homepage Hero' },
-      { src: '/src/assets/screenshots/primesystem_2.jpg', label: 'Page Overview' },
+      { src: '/src/assets/screenshots/primesystem_1.webp', label: 'Homepage Hero' },
+      { src: '/src/assets/screenshots/primesystem_2.webp', label: 'Page Overview' },
     ],
     archetype: 'commerce',
   },
@@ -392,8 +387,8 @@ export const PROJECTS: ProjectItem[] = [
     deployedDate: 'Nov 2026',
     scope: 'Cross-Platform Social',
     screenshots: [
-      { src: '/src/assets/screenshots/amora_1.jpg', label: 'Homepage Hero' },
-      { src: '/src/assets/screenshots/amora_2.jpg', label: 'Page Overview' },
+      { src: '/src/assets/screenshots/amora_1.webp', label: 'Homepage Hero' },
+      { src: '/src/assets/screenshots/amora_2.webp', label: 'Page Overview' },
     ],
     archetype: 'social',
   },
@@ -415,8 +410,8 @@ export const PROJECTS: ProjectItem[] = [
     deployedDate: 'Nov 2026',
     scope: 'Nigeria Social',
     screenshots: [
-      { src: '/src/assets/screenshots/ten9ja_1.jpg', label: 'Homepage Hero' },
-      { src: '/src/assets/screenshots/ten9ja_2.jpg', label: 'Page Overview' },
+      { src: '/src/assets/screenshots/ten9ja_1.webp', label: 'Homepage Hero' },
+      { src: '/src/assets/screenshots/ten9ja_2.webp', label: 'Page Overview' },
     ],
     archetype: 'social',
   },
@@ -438,8 +433,8 @@ export const PROJECTS: ProjectItem[] = [
     deployedDate: 'Nov 2026',
     scope: 'Nigeria Social MVP',
     screenshots: [
-      { src: '/src/assets/screenshots/9jadating_1.jpg', label: 'Homepage Hero' },
-      { src: '/src/assets/screenshots/9jadating_2.jpg', label: 'Page Overview' },
+      { src: '/src/assets/screenshots/9jadating_1.webp', label: 'Homepage Hero' },
+      { src: '/src/assets/screenshots/9jadating_2.webp', label: 'Page Overview' },
     ],
     archetype: 'social',
   },
@@ -461,8 +456,8 @@ export const PROJECTS: ProjectItem[] = [
     deployedDate: 'Oct 2026',
     scope: 'SME Business Suite',
     screenshots: [
-      { src: '/src/assets/screenshots/invoicy_1.jpg', label: 'Homepage Hero' },
-      { src: '/src/assets/screenshots/invoicy_2.jpg', label: 'Page Overview' },
+      { src: '/src/assets/screenshots/invoicy_1.webp', label: 'Homepage Hero' },
+      { src: '/src/assets/screenshots/invoicy_2.webp', label: 'Page Overview' },
     ],
     archetype: 'fintech',
   },
@@ -484,8 +479,8 @@ export const PROJECTS: ProjectItem[] = [
     deployedDate: 'Jun 2026',
     scope: 'Digital Banking',
     screenshots: [
-      { src: '/src/assets/screenshots/unity-core-bank_1.jpg', label: 'Homepage Hero' },
-      { src: '/src/assets/screenshots/unity-core-bank_2.jpg', label: 'Page Overview' },
+      { src: '/src/assets/screenshots/unity-core-bank_1.webp', label: 'Homepage Hero' },
+      { src: '/src/assets/screenshots/unity-core-bank_2.webp', label: 'Page Overview' },
     ],
     archetype: 'fintech',
   },
@@ -507,8 +502,8 @@ export const PROJECTS: ProjectItem[] = [
     deployedDate: 'Jun 2026',
     scope: 'Enterprise Comms AI',
     screenshots: [
-      { src: '/src/assets/screenshots/africal_1.jpg', label: 'Homepage Hero' },
-      { src: '/src/assets/screenshots/africal_2.jpg', label: 'Page Overview' },
+      { src: '/src/assets/screenshots/africal_1.webp', label: 'Homepage Hero' },
+      { src: '/src/assets/screenshots/africal_2.webp', label: 'Page Overview' },
     ],
     archetype: 'ai',
   },
@@ -530,8 +525,8 @@ export const PROJECTS: ProjectItem[] = [
     deployedDate: 'Jun 2026',
     scope: 'Hotel Reservations',
     screenshots: [
-      { src: '/src/assets/screenshots/danvillahotel_1.jpg', label: 'Homepage Hero' },
-      { src: '/src/assets/screenshots/danvillahotel_2.jpg', label: 'Page Overview' },
+      { src: '/src/assets/screenshots/danvillahotel_1.webp', label: 'Homepage Hero' },
+      { src: '/src/assets/screenshots/danvillahotel_2.webp', label: 'Page Overview' },
     ],
     archetype: 'hotel',
   },
@@ -553,8 +548,8 @@ export const PROJECTS: ProjectItem[] = [
     deployedDate: 'Jun 2026',
     scope: 'Global Matchmaking',
     screenshots: [
-      { src: '/src/assets/screenshots/matchmaking_1.jpg', label: 'Homepage Hero' },
-      { src: '/src/assets/screenshots/matchmaking_2.jpg', label: 'Page Overview' },
+      { src: '/src/assets/screenshots/matchmaking_1.webp', label: 'Homepage Hero' },
+      { src: '/src/assets/screenshots/matchmaking_2.webp', label: 'Page Overview' },
     ],
     archetype: 'social',
   },
@@ -576,8 +571,8 @@ export const PROJECTS: ProjectItem[] = [
     deployedDate: 'Jun 2026',
     scope: 'Agency Growth AI',
     screenshots: [
-      { src: '/src/assets/screenshots/rias-scale-ai_1.jpg', label: 'Homepage Hero' },
-      { src: '/src/assets/screenshots/rias-scale-ai_2.jpg', label: 'Page Overview' },
+      { src: '/src/assets/screenshots/rias-scale-ai_1.webp', label: 'Homepage Hero' },
+      { src: '/src/assets/screenshots/rias-scale-ai_2.webp', label: 'Page Overview' },
     ],
     archetype: 'ai',
   },

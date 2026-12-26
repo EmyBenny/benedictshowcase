@@ -1,7 +1,7 @@
 import { useEffect, useState } from 'react';
 import { ArrowLeft, ArrowRight, ArrowUpRight, Check, Copy, X } from 'lucide-react';
 import type { ProjectItem } from '../data/projects';
-import ProjectArtwork from './ProjectArtwork';
+import ProjectArtwork, { prefetchImage } from './ProjectArtwork';
 
 interface ProjectSheetProps {
   project: ProjectItem | null;
@@ -26,7 +26,9 @@ export default function ProjectSheet({
   useEffect(() => {
     setCopied(false);
     setActiveShot(0);
-  }, [project?.id]);
+    // Warm both screenshots of the active project for zero-delay tab toggles
+    project?.screenshots.forEach((shot) => prefetchImage(shot.src));
+  }, [project?.id, project?.screenshots]);
 
   useEffect(() => {
     if (!project) return;
@@ -101,6 +103,7 @@ export default function ProjectSheet({
               aspectClass="aspect-[16/10]"
               imageSrc={project.screenshots[activeShot]?.src}
               imageLabel={project.screenshots[activeShot]?.label}
+              priority
             />
             {project.screenshots.length > 1 && (
               <div
