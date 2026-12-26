@@ -1,0 +1,103 @@
+@import "tailwindcss";
+
+@theme {
+  /* Extracted palette from benedict.click */
+  --color-wine: #57101f;
+  --color-wine-deep: #350812;
+  --color-wine-header: #300711;
+  --color-wine-section: #470d1a;
+  --color-wine-card: #571522;
+  --color-wine-elevated: #631928;
+  --color-wine-glow: #7b293b;
+  --color-wine-border: #81505a;
+  --color-wine-border-soft: #6e3a45;
+  --color-gold: #f3d36b;
+  --color-gold-hover: #f7de89;
+  --color-cream: #fff8ed;
+  --color-muted: #e4d3cd;
+  --color-footer-muted: #d7c5bf;
+
+  --font-display: "Fraunces", Georgia, serif;
+  --font-sans: "Plus Jakarta Sans", system-ui, -apple-system, sans-serif;
+  --font-mono: "JetBrains Mono", ui-monospace, SFMono-Regular, monospace;
+}
+
+@layer base {
+  html {
+    scroll-behavior: smooth;
+    background-color: #300711;
+    color: #fff8ed;
+    font-family: var(--font-sans);
+    -webkit-font-smoothing: antialiased;
+    -moz-osx-font-smoothing: grayscale;
+  }
+
+  body {
+    margin: 0;
+    background-color: #57101f;
+    color: #fff8ed;
+    overflow-x: hidden;
+  }
+
+  ::selection {
+    background-color: #f3d36b;
+    color: #350812;
+  }
+}
+
+.hero-atmosphere {
+  background:
+    radial-gradient(circle at 86% 36%, #7b293b 0%, rgba(123, 41, 59, 0.35) 28%, transparent 56%),
+    linear-gradient(125deg, #350812 0%, #4b0d1b 52%, #57101f 100%);
+}
+
+.no-scrollbar::-webkit-scrollbar {
+  display: none;
+}
+
+.no-scrollbar {
+  -ms-overflow-style: none;
+  scrollbar-width: none;
+}
+
+.pb-safe {
+  padding-bottom: env(safe-area-inset-bottom, 0px);
+}
+
+@keyframes sheetSlideUp {
+  from {
+    transform: translateY(28px);
+    opacity: 0;
+  }
+  to {
+    transform: translateY(0);
+    opacity: 1;
+  }
+}
+
+@keyframes fadeIn {
+  from {
+    opacity: 0;
+  }
+  to {
+    opacity: 1;
+  }
+}
+
+.animate-sheet-in {
+  animation: sheetSlideUp 220ms cubic-bezier(0.16, 1, 0.3, 1) forwards;
+}
+
+.animate-fade-in {
+  animation: fadeIn 180ms cubic-bezier(0.16, 1, 0.3, 1) forwards;
+}
+
+@media (prefers-reduced-motion: reduce) {
+  html {
+    scroll-behavior: auto;
+  }
+  .animate-sheet-in,
+  .animate-fade-in {
+    animation: none;
+  }
+}
