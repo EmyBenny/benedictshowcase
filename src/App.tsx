@@ -199,16 +199,23 @@ export default function App() {
       {/* Top Bar — strictly 3-zone contract */}
       <header className="sticky top-0 z-30 border-b border-[#81505a]/80 bg-[#300711]/95 backdrop-blur-md">
         <div className="mx-auto flex h-14 max-w-6xl items-center justify-between gap-8 px-5 sm:px-8 md:h-[72px] lg:px-10">
-          {/* Zone 1: Single wordmark element */}
+          {/* Zone 1: Brand mark with circular Benny Digital Access logo */}
           <a
             href="#home"
             onClick={(e) => {
               e.preventDefault();
               navigateToSection('home');
             }}
-            className="whitespace-nowrap shrink-0 font-display text-lg font-bold tracking-tight text-[#fff8ed] transition-colors hover:text-[#f3d36b] sm:text-xl focus-visible:outline-2 focus-visible:outline-offset-4 focus-visible:outline-[#f3d36b]"
+            className="inline-flex items-center gap-2.5 whitespace-nowrap shrink-0 font-display text-lg font-bold tracking-tight text-[#fff8ed] transition-colors hover:text-[#f3d36b] sm:text-xl focus-visible:outline-2 focus-visible:outline-offset-4 focus-visible:outline-[#f3d36b]"
           >
-            {CONTACT.name}
+            <span className="inline-flex h-9 w-9 shrink-0 overflow-hidden rounded-full ring-1 ring-[#f3d36b]/70 shadow-sm shadow-black/40 md:h-10 md:w-10">
+              <img
+                src="/assets/aistudio/WhatsApp_Image_2026-12-26_at_8.47.42_AM_b650d6c8.jpeg"
+                alt="Benny Digital Access logo"
+                className="h-full w-full scale-[1.03] object-cover"
+              />
+            </span>
+            <span>{CONTACT.name}</span>
           </a>
 
           {/* Zone 2: Clean single-line navigation links */}
@@ -269,9 +276,23 @@ export default function App() {
             <div className="grid grid-cols-1 items-stretch gap-10 lg:grid-cols-12 lg:gap-12">
               {/* Left typography column */}
               <div className="animate-hero-in flex flex-col justify-center lg:col-span-7">
-                <p className="text-xs font-semibold tracking-[0.22em] text-[#f3d36b]">
-                  {CONTACT.tagline}
-                </p>
+                <div className="flex items-center gap-4">
+                  <div className="h-16 w-16 shrink-0 overflow-hidden rounded-full ring-2 ring-[#f3d36b]/75 shadow-lg shadow-black/45 sm:h-[72px] sm:w-[72px]">
+                    <img
+                      src="/assets/aistudio/WhatsApp_Image_2026-12-26_at_8.47.42_AM_b650d6c8.jpeg"
+                      alt="Benny Digital Access — Websites, Apps & Digital Solutions"
+                      className="h-full w-full scale-[1.03] object-cover"
+                    />
+                  </div>
+                  <div>
+                    <p className="text-xs font-semibold tracking-[0.2em] text-[#f3d36b]">
+                      {CONTACT.tagline}
+                    </p>
+                    <p className="mt-1 text-xs text-[#e4d3cd]/85">
+                      Benny Digital Access · Websites, Apps &amp; Digital Solutions
+                    </p>
+                  </div>
+                </div>
 
                 <h1
                   className="mt-4 font-display text-[clamp(2.5rem,5.4vw,4.4rem)] font-bold leading-[1.03] tracking-[-0.03em] text-[#fff8ed]"
@@ -759,8 +780,15 @@ export default function App() {
 
       {/* Signature footer matching benedict.click */}
       <footer className="border-t-[3px] border-[#f3d36b] bg-[#300711]">
-        <div className="mx-auto flex max-w-6xl flex-col gap-2 px-5 py-5 text-xs text-[#d7c5bf] sm:flex-row sm:items-center sm:justify-between sm:px-8 lg:px-10">
-          <div className="flex flex-wrap items-center gap-x-2 gap-y-1">
+        <div className="mx-auto flex max-w-6xl flex-col gap-3 px-5 py-5 text-xs text-[#d7c5bf] sm:flex-row sm:items-center sm:justify-between sm:px-8 lg:px-10">
+          <div className="flex flex-wrap items-center gap-x-2.5 gap-y-1.5">
+            <span className="inline-flex h-7 w-7 shrink-0 overflow-hidden rounded-full ring-1 ring-[#f3d36b]/60">
+              <img
+                src="/assets/aistudio/WhatsApp_Image_2026-12-26_at_8.47.42_AM_b650d6c8.jpeg"
+                alt="Benny Digital Access logo"
+                className="h-full w-full scale-[1.03] object-cover"
+              />
+            </span>
             <span>{CONTACT.name} · {CONTACT.role}</span>
             <span aria-hidden="true" className="text-[#81505a]">·</span>
             <a
